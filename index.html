@@ -50,6 +50,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a56a11; outline-offs
 .offer-line { scroll-margin-top: 12px }
 .offer-line h2 { font-size: 1.05rem }
 .offer-line p { color: var(--muted); line-height: 1.43 }
+.monthly-saving { color: #087343; font-weight: 750 }
 .offer-line .offer-amount { margin: 3px 0 4px; color: var(--green); font-size: clamp(1.85rem, 6vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: -.035em }
 .offer-amount small { font-size: 1rem; letter-spacing: normal }
 .comparison-chart { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; padding: 10px 12px 8px; border-radius: 14px; background: #f5f7f3 }
@@ -140,7 +141,7 @@ dialog p { margin: 10px 0 }
   <section class="card offer-line" id="restructuring" aria-labelledby="payment-title">
       <h2 id="payment-title">Попросим снизить платёж до</h2>
       <p class="offer-amount">20 000 ₽<small> в месяц</small></p>
-      <p>Если банк одобрит, вы будете платить на 15 000 ₽ меньше в месяц.</p>
+      <p>Если банк одобрит, вы будете платить <strong class="monthly-saving">на 15 000 ₽ меньше в месяц</strong>.</p>
       <dl class="comparison-chart" aria-label="Ежемесячный платёж"><div class="chart-column">
     <dt>Сейчас</dt>
     <dd><strong>35 000 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:100%"></span></dd>
