@@ -38,6 +38,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a56a11; outline-offs
 .product { text-align: right; max-width: 210px; font-size: .79rem; line-height: 1.25; color: #e9ebdd; font-weight: 600 }
 h1 em { font-style: normal; color: var(--gold) }
 .decision { margin-top: 12px; color: #e1ebe5; font-size: .99rem }
+.decision strong { color: var(--gold); white-space: nowrap }
 .manager { display: flex; align-items: center; gap: 9px }
 .brand .manager img { width: 46px; height: 46px; flex: none; border: 2px solid #c8ae77; border-radius: 50%; object-fit: cover }
 .manager strong, .manager span { display: block }
@@ -49,6 +50,13 @@ h1 em { font-style: normal; color: var(--gold) }
 .offer-line p { color: var(--muted); line-height: 1.43 }
 .offer-line .offer-amount { margin: 3px 0 4px; color: var(--green); font-size: clamp(1.85rem, 6vw, 2.4rem); line-height: 1.2; font-weight: 800; letter-spacing: -.035em }
 .offer-amount small { font-size: 1rem; letter-spacing: normal }
+.comparison-chart { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; padding: 10px 12px 8px; border-radius: 14px; background: #f5f7f3 }
+.chart-column { display: flex; flex-direction: column-reverse; text-align: center }
+.chart-column dt { padding-top: 5px; font-size: .875rem; line-height: 1.25; color: var(--muted) }
+.chart-column dd { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 98px; border-bottom: 1px solid #b6cabc }
+.chart-column strong { margin-bottom: 5px; color: var(--ink); font-size: .95rem; line-height: 1.15; font-variant-numeric: tabular-nums }
+.chart-bar { flex: none; width: min(74px,68%); height: calc(var(--height) * .70); border-radius: 8px 8px 0 0; background: linear-gradient(160deg,#d5805d,#aa513e) }
+.chart-column + .chart-column .chart-bar { background: linear-gradient(160deg,#22a679,#0a644b) }
 .offer-details { margin-top: 8px }
 .offer-details summary, .contract-link { padding: 9px 0; color: var(--green); cursor: pointer; font-size: .94rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
 .offer-details summary:focus-visible { outline: 3px solid #a56a11; outline-offset: 3px }
@@ -116,21 +124,35 @@ dialog p { margin: 10px 0 }
         <p><strong>Виктория</strong><span>Ваш менеджер</span></p></div>
     </div>
     <h1>Руслан Тамазиевич,<br><em>ваш расчёт</em></h1>
-    <p class="decision">Ответ банка ожидаем примерно через месяц.</p>
+    <p class="decision">Ответ от банка можно получить <strong>уже через 30 дней!</strong></p>
   </header>
   <section class="card options" aria-label="Ваш платёж и экономия">
+    <div class="offer-line" id="restructuring">
+      <h2>Попросим снизить платёж до</h2>
+      <p class="offer-amount">20 000 ₽<small> в месяц</small></p>
+      <p>Если банк одобрит, вы будете платить на 15 000 ₽ меньше в месяц.</p>
+      <dl class="comparison-chart" aria-label="Ежемесячный платёж"><div class="chart-column">
+    <dt>Сейчас</dt>
+    <dd><strong>35 000 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:100%"></span></dd>
+  </div><div class="chart-column">
+    <dt>Просим у банка</dt>
+    <dd><strong>20 000 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:57.14285714285714%"></span></dd>
+  </div></dl>
+    </div>
     <div class="offer-line" id="discount">
       <h2>Чистая экономия</h2>
       <p class="offer-amount">352 500 ₽</p>
       <p>Если банк одобрит скидку 85%. Уже с учётом услуг.</p>
+      <dl class="comparison-chart" aria-label="Долг и расходы при скидке"><div class="chart-column">
+    <dt>Весь долг</dt>
+    <dd><strong>500 000 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:100%"></span></dd>
+  </div><div class="chart-column">
+    <dt>Расходы с услугами</dt>
+    <dd><strong>147 500 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:29.5%"></span></dd>
+  </div></dl>
       <details class="offer-details"><summary>Как посчитали</summary>
         <dl class="breakdown"><div><dt>Сумма долга</dt><dd>500 000 ₽</dd></div><div><dt>Кредитор прощает</dt><dd>425 000 ₽</dd></div><div><dt>Вы платите кредитору</dt><dd>75 000 ₽</dd></div><div><dt>Оплата услуг на старте</dt><dd>30 000 ₽</dd></div><div><dt>10% от 425 000 ₽ экономии</dt><dd>42 500 ₽</dd></div><div><dt>Все расходы вместе</dt><dd>147 500 ₽</dd></div></dl>
       </details>
-    </div>
-    <div class="offer-line" id="restructuring">
-      <h2>Попросим у банка платёж</h2>
-      <p class="offer-amount">20 000 ₽<small> в месяц</small></p>
-      <p>На 15 000 ₽ меньше в месяц.</p>
     </div>
   </section>
   <section class="card"><h2>Стоимость медиации</h2>
