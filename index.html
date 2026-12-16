@@ -37,11 +37,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a56a11; outline-offs
 .brand img { width: auto; height: 30px }
 .product { text-align: right; max-width: 210px; font-size: .79rem; line-height: 1.25; color: #e9ebdd; font-weight: 600 }
 .customer { margin-bottom: 12px; color: #d3e2d9; font-size: .95rem }
-.hero h1 { font-size: 1.15rem }
+.hero h1 { font-size: 1.45rem }
+.discount-title { margin-top: 15px; font-size: 1.05rem }
 .saving-amount { display: block; margin: 3px 0 7px; color: var(--gold); font-size: clamp(2.6rem, 11vw, 3.65rem); line-height: 1.04; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
 .hero .offer-details summary { color: #fff }
 .decision { margin-top: 10px; padding-top: 11px; border-top: 1px solid #47705e; color: #e1ebe5; font-size: .99rem }
-.decision strong { color: var(--gold); white-space: nowrap }
 .manager { display: flex; align-items: center; gap: 9px }
 .brand .manager img { width: 46px; height: 46px; flex: none; border: 2px solid #c8ae77; border-radius: 50%; object-fit: cover }
 .manager strong, .manager span { display: block }
@@ -61,9 +61,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a56a11; outline-offs
 .chart-bar { flex: none; width: min(74px,68%); height: calc(var(--height) * .70); border-radius: 8px 8px 0 0; background: linear-gradient(160deg,#d5805d,#aa513e) }
 .chart-column + .chart-column .chart-bar { background: linear-gradient(160deg,#22a679,#0a644b) }
 .offer-details { margin-top: 8px }
-.offer-details summary { padding: 9px 0; color: var(--green); cursor: pointer; font-size: .94rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
+.offer-details summary { display: flex; align-items: center; gap: 7px; width: fit-content; min-height: 44px; list-style: none; padding: 7px 0; color: var(--green); cursor: pointer; font-size: .94rem; font-weight: 650; text-decoration: underline; text-underline-offset: .18em }
+.offer-details summary::-webkit-details-marker { display: none }
+.help-icon { display: inline-grid; place-items: center; flex: none; width: 1.15rem; height: 1.15rem; border: 1px solid currentColor; border-radius: 50%; font-size: .78rem; line-height: 1 }
 .offer-details summary:focus-visible { outline: 3px solid #a56a11; outline-offset: 3px }
-.offer-details p { margin-top: 9px }
+.offer-details p { margin: 3px 0 10px }
 .breakdown { background: var(--cream); border: 1px solid #d5b66d; color: #61450d; border-radius: 15px; padding: 12px 14px; font-size: .94rem }
 .breakdown div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block: 4px }
 .breakdown dd { flex: none; font-weight: 650; font-variant-numeric: tabular-nums }
@@ -143,12 +145,15 @@ dialog p { margin: 10px 0 }
         <p><strong>Виктория</strong><span>Ваш менеджер</span></p></div>
     </div>
     <p class="customer">Расчёт для вас, Руслан Тамазиевич</p>
-    <h1>Чистая экономия<strong class="saving-amount">до 352 500 ₽</strong></h1>
-    <p>Если банк одобрит скидку 85%. Уже с учётом услуг.</p>
-    <details class="offer-details"><summary>Как посчитали</summary>
+    <h1>Возможные выгоды</h1>
+    <h2 class="discount-title">Прощение части долга</h2>
+    <strong class="saving-amount">до 352 500 ₽</strong>
+    <p>Чистая экономия с учётом услуг, если кредитор согласует скидку 85%.</p>
+    <details class="offer-details"><summary><span class="help-icon" aria-hidden="true">?</span>Как посчитали</summary>
+      <p>Предложим кредитору принять часть долга и простить остаток. Размер скидки зависит от его решения. Кредитор может учесть срок просрочки и то, какую сумму сможет взыскать.</p>
       <dl class="breakdown"><div><dt>Сумма долга</dt><dd>500 000 ₽</dd></div><div><dt>Кредитор прощает</dt><dd>425 000 ₽</dd></div><div><dt>Вы платите кредитору</dt><dd>75 000 ₽</dd></div><div><dt>Оплата услуг на старте</dt><dd>30 000 ₽</dd></div><div><dt>10% от 425 000 ₽ экономии</dt><dd>42 500 ₽</dd></div><div><dt>Все расходы вместе</dt><dd>147 500 ₽</dd></div></dl>
     </details>
-    <p class="decision">Ответ от банка можно получить <strong>уже через 30 дней!</strong></p>
+    <p class="decision">Ответ от банка можно получить уже через 30 дней.</p>
   </header>
   <section class="card offer-line" id="restructuring" aria-labelledby="payment-title">
       <h2 id="payment-title">Попросим у кредитора снизить платеж до</h2>
@@ -161,6 +166,9 @@ dialog p { margin: 10px 0 }
     <dt>Просим у банка</dt>
     <dd><strong>10 000 ₽</strong><span class="chart-bar" aria-hidden="true" style="--height:28.57142857142857%"></span></dd>
   </div></dl>
+      <details class="offer-details"><summary><span class="help-icon" aria-hidden="true">?</span>Как можно снизить платёж</summary>
+        <p>Банк может снизить ставку или продлить срок кредита. Если он предложит новый график, вместе сравним ежемесячный платёж, срок и общую сумму выплат.</p>
+      </details>
   </section>
   <section class="card"><h2>Всё официально</h2>
     <a class="trust" href="https://fips.ru/registers-doc-view/fips_servlet?DB=RUTM&amp;DocNumber=0944664&amp;TypeFile=html" target="_blank" rel="noopener noreferrer">
