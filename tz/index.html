@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ТЗ · Медиация в «Обнуляторе» · ДоНуля</title>
+  <style>
+    :root { color-scheme: light; --pine: #0b4937; --ink: #172b23; --muted: #4a6056; --line: #d3ded7; --paper: #fff; --mint: #eaf3ed }
+    * { box-sizing: border-box }
+    body { margin: 0; background: #f5f5ee; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif }
+    main { max-width: 55rem; margin: auto; padding: 1.75rem 1rem 4rem }
+    header, section { padding: clamp(1.25rem, 3.8vw, 2.4rem); border-radius: 1rem }
+    header { background: #0c4031; color: var(--paper) }
+    header p { max-width: 43rem }
+    section { margin-top: 1rem; background: var(--paper); border: 1px solid var(--line) }
+    h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance }
+    h1 { margin: .45rem 0 .7rem; font-size: clamp(1.9rem, 5vw, 3.15rem); letter-spacing: -.035em }
+    h2 { margin-bottom: .85rem; font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -.025em }
+    h3 { margin: 1.5rem 0 .65rem; font-size: 1.15rem }
+    p { margin: .6rem 0 0 }
+    ul, ol { margin: 0; padding-inline-start: 1.35rem }
+    li + li { margin-top: .6rem }
+    a { color: var(--pine); text-underline-offset: .18em }
+    a:focus-visible { outline: 3px solid #bd7d19; outline-offset: 3px }
+    .meta { margin: 0; color: #d1e4d8; font-size: .92rem }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.3rem }
+    .actions a { display: inline-flex; min-height: 2.75rem; align-items: center; padding: .6rem 1rem; border: 1px solid #b1c8b9; border-radius: .55rem; text-decoration: none; font-weight: 650; color: white }
+    .actions a:first-child { color: var(--pine); background: white; border-color: white }
+    .actions a:hover { text-decoration: underline }
+    figure { margin: 1.1rem 0 0 }
+    figure a { display: block }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .65rem }
+    figcaption { margin-top: .45rem; color: var(--muted); font-size: .93rem }
+    .fees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin: 0 }
+    .fees div { border-radius: .65rem; background: var(--mint); padding: .9rem 1.1rem }
+    .fees dt { color: var(--muted) }
+    .fees dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 700; color: var(--pine) }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+    th, td { padding: .55rem .45rem; border-bottom: 1px solid var(--line); text-align: left }
+    th { font-weight: 500 }
+    td { text-align: right; white-space: nowrap }
+    tfoot { background: var(--mint); color: var(--pine) }
+    tfoot th, tfoot td { font-weight: 700 }
+    @media (max-width: 420px) { main { padding: .65rem .6rem 2rem } th, td { padding-inline: .25rem } }
+    @media print { main { padding: 0 } section { border: 0; padding: .75rem 0 } header { color: var(--ink); background: none; padding: 0 } .meta { color: var(--muted) } .actions { display: none } img { max-height: 65vh; object-fit: contain } figure, table { break-inside: avoid } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="meta">ДоНуля · Техническое задание · 16 декабря 2026</p>
+    <h1>Медиация в «Обнуляторе»</h1>
+    <p>Менеджер вводит данные в пульте сделки. Клиент по персональной ссылке видит тот же расчёт экономии и ежемесячного платежа.</p>
+    <nav class="actions" aria-label="Материалы для разработки">
+      <a href="../?v=d929b6b">Открыть страницу условий</a>
+      <a href="mediation-spec.pdf" download="ТЗ — Медиация в Обнуляторе.pdf">Скачать ТЗ в PDF</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="console">
+    <h2 id="console">Пульт сделки · вкладка «Медиация»</h2>
+    <p>Слева менеджер указывает долги для переговоров, текущий и желаемый платежи в рублях за месяц. Поля о детях, регионе для расчёта ПМ и прожиточном минимуме из вкладки убрать.</p>
+    <figure>
+      <a href="pult.png" aria-label="Открыть скриншот пульта в полном размере"><img src="pult.png" width="1670" height="1696" alt="Вкладка «Медиация». Слева поля сделки, справа блок «Клиенту голосом», данные для договора и оплата."></a>
+      <figcaption><a href="pult.png">Открыть скриншот в полном размере</a></figcaption>
+    </figure>
+    <h3>Клиенту голосом</h3>
+    <p>При изменении долга или платежа сразу обновлять две цифры, которые менеджер озвучивает клиенту.</p>
+    <ol>
+      <li><strong>Прощение части долга.</strong> При долге 500 000 ₽ и скидке 85% показать <strong>до 352 500 ₽ чистой экономии</strong> с учётом оплаты услуг.</li>
+      <li><strong>Снижение ежемесячного платежа.</strong> Сейчас клиент платит 35 000 ₽. Просим у кредитора 10 000 ₽. При одобрении клиент будет платить <strong>на 25 000 ₽ меньше в месяц</strong>.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="payment">
+    <h2 id="payment">Стоимость и оплата</h2>
+    <dl class="fees">
+      <div><dt>На старте, без рассрочки</dt><dd>30 000 ₽</dd></div>
+      <div><dt>От фактической экономии после результата</dt><dd>10%</dd></div>
+    </dl>
+    <p>В пульте показывать обе части тарифа. На кнопке оплаты клиент видит стартовый платёж. Полные условия указывать в предпросмотре договора и расшифровке экономии.</p>
+    <p>Если дата оплаты неизвестна, сохранить отметку «По согласованию». Пустое поле «Частичная оплата» означает оплату всей стартовой суммы. Если менеджер ввёл сумму, применять действующие правила учёта частичного платежа.</p>
+  </section>
+
+  <section aria-labelledby="flow">
+    <h2 id="flow">От сделки до клиентской страницы</h2>
+    <ol>
+      <li><strong>Подставить данные сделки.</strong> Суммы взять из общей формы долгов, имя и отчество клиента — из карточки сделки, имя и фото менеджера — из его профиля.</li>
+      <li><strong>Сохранить расчёт.</strong> «Применить изменения» сохраняет суммы и условия конкретной сделки.</li>
+      <li><strong>Отправить персональную ссылку.</strong> «Думает · отправить» отправляет условия. «Ждём оплату» отправляет ту же страницу после штатной проверки ФИО. Клиент открывает её без входа и видит свой расчёт.</li>
+    </ol>
+    <p>Общедоступная страница для Руслана Тамазиевича служит образцом оформления. Для рабочих сделок использовать механизм персональных ссылок «Обнулятора».</p>
+  </section>
+
+  <section aria-labelledby="calc">
+    <h2 id="calc">Контрольный расчёт</h2>
+    <p>Долг 500 000 ₽, предполагаемая скидка 85%. Итоговые условия определяет письменный ответ кредитора.</p>
+    <table aria-label="Расчёт чистой экономии при скидке 85%">
+      <tbody>
+        <tr><th scope="row">Кредитор прощает · 500 000 × 85%</th><td>425 000 ₽</td></tr>
+        <tr><th scope="row">Клиент платит кредитору · 500 000 − 425 000</th><td>75 000 ₽</td></tr>
+        <tr><th scope="row">Стартовый платёж за медиацию</th><td>30 000 ₽</td></tr>
+        <tr><th scope="row">Вознаграждение после результата · 425 000 × 10%</th><td>42 500 ₽</td></tr>
+        <tr><th scope="row">Общие расходы · 75 000 + 30 000 + 42 500</th><td>147 500 ₽</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Чистая экономия · 500 000 − 147 500</th><td>352 500 ₽</td></tr></tfoot>
+    </table>
+    <p>Скидку считать по долгам, для которых её запрашивают. При нескольких кредиторах вычитать стартовую сумму один раз. Если расходы выше исходного долга, показать разницу как «Дополнительные расходы».</p>
+    <h3>Ежемесячный платёж</h3>
+    <p>Из текущего платежа с учётом ручной правки вычесть желаемый платёж. Пока цель не заполнена, показывать только известные суммы. В старых сделках с целью в процентах взять сохранённую рублёвую сумму. Если её нет, предложить менеджеру ввести сумму. Комиссию считать от фактической скидки по долгу.</p>
+  </section>
+
+  <section aria-labelledby="acceptance">
+    <h2 id="acceptance">Как принять работу</h2>
+    <ul>
+      <li>Страница открывается без входа. В шапке видны имя клиента, имя и фото менеджера.</li>
+      <li>В одной зелёной карточке «Возможные выгоды» два пронумерованных пункта с одинаковым оформлением заголовков. В первом крупно выделена максимальная чистая экономия. Во втором видны запрашиваемый платёж, один график и разница платежей зелёным полужирным текстом.</li>
+      <li>Пояснения «Как посчитали» и «Как можно снизить платёж» свёрнуты при открытии и раскрываются по нажатию. Цифры в обоих пунктах совпадают с расчётом менеджера.</li>
+      <li>Проверить переход к отзывам на Яндекс Картах с оценкой 5,0 и обложку договора с кнопкой «Смотреть договор». Подпись рядом — «Без суда и госпошлин, без долгих процедур!».</li>
+      <li>В макете договор и оплата открывают предпросмотр. Для запуска подключить утверждённый договор и оплату по конкретной сделке.</li>
+    </ul>
+    <p><a href="../?v=d929b6b">Сверить с утверждённой страницей условий</a></p>
+  </section>
+</main>
+</body>
+</html>
